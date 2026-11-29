@@ -8,7 +8,7 @@
 
 ### Keybox
 - Added a new RKP Keybox Catalog page to browse and install available RKP keyboxes.
-- Added Generate RKP Keybox, for supported devices.
+- Added Generate RKP Keybox If your device supports this feature, you can generate your own private keybox and use it
 - Keybox status is now detected in real time.
 - Added keybox expiry date with time left, and key types (ECDSA / RSA).
 - Google revocation check now covers the full certificate chain, not only the leaf.
