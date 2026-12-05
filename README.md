@@ -89,6 +89,8 @@ Output: `dist/JerryManager-<version>.zip`
 ## License
 
 GPL-3.0 — see [LICENSE](https://github.com/WajahatNaeem056/JerryManager/blob/main/LICENSE) for full terms.
+<div align="center">
 
---
-*Built for the community, by the community.
+*Built for the community, by the community.*
+
+</div>
