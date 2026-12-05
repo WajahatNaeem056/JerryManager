@@ -26,10 +26,9 @@ _TOGGLE_DEFAULTS_LIST="toggle_boot_hardening:1 \
     toggle_security_patch_bulletin:1 \
     toggle_action_boot_hash:1 \
     toggle_action_pif:1 \
-    toggle_lineage_identity_cleanup:0 \
-    toggle_nuke_lineage:0 \
-    toggle_custom_rom_identity_cleanup:0 \
-    toggle_hide_rom_identifier:0 \
+    toggle_hide_lineage:0 \
+    toggle_remove_lineage_props:0 \
+    toggle_hide_custom_rom:0 \
     toggle_rom_identifier_cleanup:0 \
     toggle_rom_prefix_cleanup:0 \
     toggle_build_marker_cleanup:0 \

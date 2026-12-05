@@ -5,7 +5,7 @@ MODDIR=${0%/*}
 . "$MODDIR/../lib/config_env.sh"
 
 if [ "$(cfg_get "safemode" "0")" = "1" ]; then
-    log_customrom "HIDE_ROM_IDENTIFIER" "Skipped — Safe Mode is on"
+    log_customrom "HIDE_CUSTOM_ROM" "Skipped — Safe Mode is on"
     exit 0
 fi
 
@@ -17,14 +17,17 @@ resetprop 2>/dev/null | grep -iE "$CROM_PATTERN" | while IFS= read -r _crp_line;
     _crp_prop=${_crp_line#*[}
     _crp_prop=${_crp_prop%%]*}
     [ -z "$_crp_prop" ] && continue
-    log_customrom "HIDE_ROM_IDENTIFIER" "DEL $_crp_prop"
+    log_customrom "HIDE_CUSTOM_ROM" "DEL $_crp_prop"
     resetprop -d "$_crp_prop" 2>/dev/null
 done
 
 if resetprop ro.modversion 2>/dev/null | grep -q .; then
-    log_customrom "HIDE_ROM_IDENTIFIER" "DEL ro.modversion"
+    log_customrom "HIDE_CUSTOM_ROM" "DEL ro.modversion"
     resetprop -d "ro.modversion" 2>/dev/null
 fi
 
-log_customrom "HIDE_ROM_IDENTIFIER" "Done"
+# Leftover GApps installer logs (NikGapps/BitGApps/LiteGApps)
+sh "$MODDIR/clean_gapps_traces.sh"
+
+log_customrom "HIDE_CUSTOM_ROM" "Done"
 exit 0

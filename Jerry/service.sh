@@ -112,10 +112,9 @@ fi
 for _sv_entry in \
     "toggle_adb_disabler:adb_disabler:Disabling ADB & debugging..." \
     "toggle_rom_fingerprint:rom_fingerprint:Cleaning ROM fingerprint..." \
-    "toggle_lineage_identity_cleanup:lineage_identity_cleanup:Hiding Lineage props..." \
-    "toggle_nuke_lineage:nuke_lineage:Nuking Lineage props..." \
-    "toggle_custom_rom_identity_cleanup:custom_rom_identity_cleanup:Cleaning custom ROM/GApps traces..." \
-    "toggle_hide_rom_identifier:hide_rom_identifier:Removing custom ROM properties (24-ROM pattern)..." \
+    "toggle_hide_lineage:hide_lineage:Hiding Lineage props..." \
+    "toggle_remove_lineage_props:remove_lineage_props:Removing Lineage props..." \
+    "toggle_hide_custom_rom:hide_custom_rom:Hiding custom ROM (props + GApps traces)..." \
     "toggle_pif_traces:pif2:Cleaning PIF/PixelProps trace properties..." \
     "toggle_rom_builtin_spoof:rom_builtin_spoof:Enabling ROM built-in spoof hooks (zygiskless)..." \
     "toggle_suspicious_props:suspicious_props:" \

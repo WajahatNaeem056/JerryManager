@@ -174,6 +174,19 @@ if [ -z "$_kb_src" ] && [ -n "$_kb_url_fb" ] && [ "$_kb_url_fb" != "$_kb_url" ];
   _kb_src=$(_fetch_keybox "$_kb_url_fb") || _kb_src=""
 fi
 [ -n "$_kb_src" ] || { log "KEYBOX" "Error: Download failed"; exit 1; }
+
+# Background update (KEYBOX_AUTO=1): never swap the current keybox for one that is already expired or revoked
+if [ "$KEYBOX_AUTO" = "1" ]; then
+  if keybox_is_expired "$_kb_src"; then
+    log "KEYBOX" "Error: Downloaded keybox is already expired, keeping the current one"
+    exit 3
+  fi
+  keybox_revocation_check "$_kb_src" >/dev/null 2>&1
+  if [ "$?" = "0" ]; then
+    log "KEYBOX" "Error: Downloaded keybox is revoked, keeping the current one"
+    exit 3
+  fi
+fi
 keystore_install_keybox "$_kb_src" || { log "KEYBOX" "Error: Failed to install keybox"; exit 1; }
 
 _check_revocation

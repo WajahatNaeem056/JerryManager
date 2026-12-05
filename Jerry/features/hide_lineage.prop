@@ -1,4 +1,4 @@
-# Lineage Identity Cleanup: prop overrides applied by features/lineage_identity_cleanup.sh
+# Hide Lineage: prop overrides applied by features/hide_lineage.sh
 # Format: key=value, one per line. Lines starting with # are ignored.
 #
 # Values are set to empty: this removes the LineageOS-specific identity signal without
