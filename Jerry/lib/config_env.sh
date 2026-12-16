@@ -84,21 +84,12 @@ update_description() {
         *)   _ud_valid="Unknown" ;;
     esac
 
+    # Status written by the built-in PIF (Working / Not Working)
     _ud_pif="Not Installed"
     _ud_pif_dir="/data/adb/modules/JerryManager"
-    if [ -d "$_ud_pif_dir" ]; then
-        _ud_pif="Unknown"
-        for _ud_pif_cfg in "/data/adb/pif.prop" "$_ud_pif_dir/custom.pif.prop" "$_ud_pif_dir/pif.json" "$_ud_pif_dir/pif.prop"; do
-            if [ -f "$_ud_pif_cfg" ]; then
-                _ud_pif_model=$(grep -m1 '^MODEL=' "$_ud_pif_cfg" 2>/dev/null | cut -d= -f2-)
-                [ -z "$_ud_pif_model" ] && _ud_pif_model=$(grep -m1 '"MODEL"' "$_ud_pif_cfg" 2>/dev/null | sed -n 's/.*"MODEL"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p')
-                if [ -n "$_ud_pif_model" ]; then
-                    _ud_pif="$_ud_pif_model"
-                    break
-                fi
-            fi
-        done
-        unset _ud_pif_cfg _ud_pif_model
+    if ls "$_ud_pif_dir"/zygisk/*.so >/dev/null 2>&1; then
+        _ud_pif=$(cat "$_ud_pif_dir/pif.status" 2>/dev/null)
+        [ -n "$_ud_pif" ] || _ud_pif="Waiting"
     fi
     unset _ud_pif_dir
 
@@ -107,14 +98,12 @@ update_description() {
     if [ ! -f "$_ud_prop.bak" ]; then
         cp "$_ud_prop" "$_ud_prop.bak" 2>/dev/null
     fi
-    # Keep the status tag the built-in PIF puts in front of the description
-    _ud_tag=$(sed -n 's/^description=\(\[[^]]*\] \).*/\1/p' "$_ud_prop" | head -n1)
     sed -i '/^description=/d' "$_ud_prop"
     if [ -s "$_ud_prop" ] && [ "$(tail -c1 "$_ud_prop")" != "" ]; then
         echo >> "$_ud_prop"
     fi
-    echo "description=$_ud_tag$_ud_desc" >> "$_ud_prop"
+    echo "description=$_ud_desc" >> "$_ud_prop"
 
     log "DESC" "Updated: $_ud_desc"
-    unset _ud_prop _ud_tag _ud_targets _ud_valid _ud_valid_raw _ud_pif _ud_desc
+    unset _ud_prop _ud_targets _ud_valid _ud_valid_raw _ud_pif _ud_desc
 }

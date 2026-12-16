@@ -76,6 +76,7 @@ else
   if [ -n "$device" ]; then
     fetch_github "$device" && { ok=1; product="$device"; }
   else
+    pif_refresh_devices
     # A random pick may not exist on GitHub yet, so try a few
     for try in 0 1 2 3; do
       _candidate="$(random_product "$try")"

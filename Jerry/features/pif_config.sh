@@ -49,6 +49,7 @@ case "$1" in
     cat "$PIF_PROP" 2>/dev/null || echo "pif.prop not found"
     ;;
   devices)
+    check_network >/dev/null 2>&1 && pif_refresh_devices
     printf '%s\n' "$PIF_DEVICE_LIST"
     ;;
   fetch)

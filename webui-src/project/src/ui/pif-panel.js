@@ -18,7 +18,6 @@
   // Fallback for previews without a device; on a device the list comes from `pif_config.sh devices`
   var DEVICES = [
     ['Random', 'random'],
-    ['Pixel 6', 'oriole_beta'], ['Pixel 6 Pro', 'raven_beta'], ['Pixel 6a', 'bluejay_beta'],
     ['Pixel 7', 'panther_beta'], ['Pixel 7 Pro', 'cheetah_beta'], ['Pixel 7a', 'lynx_beta'],
     ['Pixel Fold', 'felix_beta'], ['Pixel Tablet', 'tangorpro_beta'],
     ['Pixel 8', 'shiba_beta'], ['Pixel 8 Pro', 'husky_beta'], ['Pixel 8a', 'akita_beta'],
