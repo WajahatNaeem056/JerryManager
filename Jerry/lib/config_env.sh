@@ -107,12 +107,14 @@ update_description() {
     if [ ! -f "$_ud_prop.bak" ]; then
         cp "$_ud_prop" "$_ud_prop.bak" 2>/dev/null
     fi
+    # Keep the status tag the built-in PIF puts in front of the description
+    _ud_tag=$(sed -n 's/^description=\(\[[^]]*\] \).*/\1/p' "$_ud_prop" | head -n1)
     sed -i '/^description=/d' "$_ud_prop"
     if [ -s "$_ud_prop" ] && [ "$(tail -c1 "$_ud_prop")" != "" ]; then
         echo >> "$_ud_prop"
     fi
-    echo "description=$_ud_desc" >> "$_ud_prop"
+    echo "description=$_ud_tag$_ud_desc" >> "$_ud_prop"
 
     log "DESC" "Updated: $_ud_desc"
-    unset _ud_prop _ud_targets _ud_valid _ud_valid_raw _ud_pif _ud_desc
+    unset _ud_prop _ud_tag _ud_targets _ud_valid _ud_valid_raw _ud_pif _ud_desc
 }
