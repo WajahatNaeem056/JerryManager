@@ -1,4 +1,31 @@
 # Changelog
+## What's New in v4.9
+
+### Keybox
+
+- Improved automatic Keybox updates with a 6-hour check interval.
+- Smarter main Keybox and RKP fallback handling.
+- Added automatic recovery if a Keybox update fails.
+- Improved revoked and expired Keybox detection.
+
+### PIF
+
+- Updated built-in PIF to v4.10.
+- Added live PIF device list fetching with a built-in fallback.
+- Updated default PIF profile to Pixel 7 (Canary).
+- PIF working status is now displayed in the module description.
+
+### Custom ROM
+
+- Improved Custom ROM hiding and identity cleanup.
+- Added cleanup for leftover NikGapps, BitGApps and LiteGApps logs.
+- Simplified Custom ROM-related toggles.
+
+### Fixes
+
+- Fixed built-in Tricky Store OSS detection when running JerryManager from its own folder.
+- Improved overall reliability of background Keybox management.
+  
 ## What's New in v4.8
 
 ### Backend
